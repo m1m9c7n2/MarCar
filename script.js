@@ -184,7 +184,7 @@ function initWhatsAppForm() {
         const modalityKey = (formData.get('modality') || '').toString();
         const message = (formData.get('message') || '').toString().trim();
 
-        let text = `🍐⚡ *Solicitud de Auditoría Digital — MarCar*\n\n`;
+        let text = `🍐⚡ *Solicitud de Auditoría Digital · MarCar*\n\n`;
         text += `👤 *Nombre:* ${name}\n`;
         text += `🏢 *Negocio / Ciudad:* ${business}\n`;
         text += `🎯 *Interés:* ${serviceLabels[serviceKey] || serviceKey}\n`;
