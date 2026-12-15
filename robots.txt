@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m1m9c7n2.github.io/MarCar/sitemap.xml
