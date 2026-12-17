@@ -171,9 +171,8 @@
 
             <nav class="nav-capsule" aria-label="Navegación principal">
                 <ul class="nav-list" id="navLinks">
-                    <li><a href="index.html#dolores" class="nav-link">Por qué MarCar</a></li>
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
                     <li><a href="servicios.html" class="nav-link nav-link-active" aria-current="page">Packs y Precios</a></li>
-                    <li><a href="index.html#metodo" class="nav-link">Método</a></li>
                     <li><a href="quien-soy.html" class="nav-link">Fundador</a></li>
                     <li><a href="index.html#contacto" class="nav-link nav-link-cta">Hablemos</a></li>
                 </ul>
@@ -216,15 +215,23 @@
         <!-- ═══════════════════════════════════════════════════ -->
         <nav class="subnav-sticky" aria-label="Secciones del catálogo">
             <div class="container">
-                <ul class="subnav-list">
-                    <li><a href="#packs" class="subnav-link is-active" aria-current="true">Packs Web</a></li>
-                    <li><a href="#comparativa-packs" class="subnav-link">Comparativa</a></li>
-                    <li><a href="#ecommerce" class="subnav-link">Venta Online</a></li>
-                    <li><a href="#modulos" class="subnav-link">Módulos e Infraestructura</a></li>
-                    <li><a href="#post-entrega" class="subnav-link">Post-Entrega</a></li>
-                    <li><a href="#mercado" class="subnav-link">MarCar vs. Mercado</a></li>
-                    <li><a href="#condiciones" class="subnav-link">Condiciones 50/50</a></li>
-                </ul>
+                <div class="subnav-scroller">
+                    <button type="button" class="subnav-arrow subnav-arrow--prev" aria-label="Desplazar secciones hacia la izquierda" hidden>
+                        <span aria-hidden="true">‹</span>
+                    </button>
+                    <ul class="subnav-list">
+                        <li><a href="#packs" class="subnav-link is-active" aria-current="true">Packs Web</a></li>
+                        <li><a href="#comparativa-packs" class="subnav-link">Comparativa</a></li>
+                        <li><a href="#ecommerce" class="subnav-link">Venta Online</a></li>
+                        <li><a href="#modulos" class="subnav-link">Módulos e Infraestructura</a></li>
+                        <li><a href="#post-entrega" class="subnav-link">Post-Entrega</a></li>
+                        <li><a href="#mercado" class="subnav-link">MarCar vs. Mercado</a></li>
+                        <li><a href="#condiciones" class="subnav-link">Condiciones 50/50</a></li>
+                    </ul>
+                    <button type="button" class="subnav-arrow subnav-arrow--next" aria-label="Desplazar secciones hacia la derecha" hidden>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                </div>
             </div>
         </nav>
 
@@ -1289,7 +1296,10 @@
             </div>
             <ul class="footer-nav" aria-label="Navegación del pie de página">
                 <li><a href="index.html">Inicio</a></li>
-                <li><a href="#packs">Packs y Precios</a></li>
+                <li><a href="index.html#dolores">Por qué MarCar</a></li>
+                <li><a href="servicios.html" aria-current="page">Packs y Precios</a></li>
+                <li><a href="index.html#metodo">Método</a></li>
+                <li><a href="index.html#proyectos">Proyectos</a></li>
                 <li><a href="quien-soy.html">Fundador</a></li>
                 <li><a href="index.html#contacto">Contacto</a></li>
             </ul>

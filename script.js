@@ -21,8 +21,24 @@ const SERVICE_WHITELIST = Object.freeze({
 
 const SERVICE_LEGACY_ALIASES = Object.freeze({
     despegue: 'escalon0',
+    'escalon-0': 'escalon0',
+    'pack-1': 'pack1',
+    'pack-2': 'pack2',
+    'pack-3': 'pack3',
+    'pack-4': 'pack4',
     full: 'pack3'
 });
+
+const CERTIFICATE_ASSET_WHITELIST = Object.freeze([
+    'assets/certificados/certif_desarrollo_de_Apps_moviles_Google_activate.webp',
+    'assets/certificados/certif_introduccion_al_desarrollo_web_Google_activate.webp',
+    'assets/certificados/certif_marketing_digital_Google_activate.webp',
+    'assets/certificados/certif_fundamentos_del_desarrollo_web_Linkedin.webp',
+    'assets/certificados/certif_JavaScript_esencial_Linkedin.webp',
+    'assets/certificados/certif_JavaScript_avanzado_buenas_practicas_Linkedin.webp',
+    'assets/certificados/certif_JavaScript_avanzado_expresiones_regulares_Linkedin.webp',
+    'assets/certificados/certif_visual_studio_code_Linkedin.webp'
+]);
 
 const MODALITY_WHITELIST = Object.freeze({
     llave_en_mano: 'Proyecto Cerrado Llave en Mano ($0/mes obligatorio)',
@@ -47,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCatalogSubnavSpy();
     initUrlParamsPreselect();
     initWhatsAppForm();
+    initCertificateViewer();
 });
 
 function hasOwn(obj, key) {
@@ -101,11 +118,13 @@ function initNavbarScroll() {
     window.addEventListener('scroll', updateHeader, { passive: true });
 }
 
-/* ─── 2. Menú móvil accesible con soporte de teclado (Escape) ─── */
+/* ─── 2. Menú móvil accesible con bloqueo de scroll y soporte de teclado (Escape) ─── */
 function initAccessibleMobileMenu() {
+    const header = document.getElementById('navbar');
     const toggleBtn = document.getElementById('navToggle');
     const navCapsule = document.querySelector('.nav-capsule');
     const navLinks = document.querySelectorAll('.nav-link');
+    const brandPill = header ? header.querySelector('.brand-pill') : null;
 
     if (!toggleBtn || !navCapsule) return;
 
@@ -113,14 +132,18 @@ function initAccessibleMobileMenu() {
         toggleBtn.setAttribute('aria-expanded', 'false');
         toggleBtn.setAttribute('aria-label', 'Abrir menú de navegación');
         navCapsule.classList.remove('open');
-        document.body.style.overflow = '';
+        if (header) header.classList.remove('menu-open');
+        document.documentElement.classList.remove('nav-open');
+        document.body.classList.remove('nav-open');
     };
 
     const openMenu = () => {
         toggleBtn.setAttribute('aria-expanded', 'true');
         toggleBtn.setAttribute('aria-label', 'Cerrar menú de navegación');
         navCapsule.classList.add('open');
-        document.body.style.overflow = 'hidden';
+        if (header) header.classList.add('menu-open');
+        document.documentElement.classList.add('nav-open');
+        document.body.classList.add('nav-open');
     };
 
     toggleBtn.addEventListener('click', () => {
@@ -140,12 +163,30 @@ function initAccessibleMobileMenu() {
         });
     });
 
+    if (brandPill) {
+        brandPill.addEventListener('click', () => {
+            if (navCapsule.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+    }
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && navCapsule.classList.contains('open')) {
             closeMenu();
             toggleBtn.focus();
         }
     });
+
+    const desktopMedia = window.matchMedia('(min-width: 769px)');
+    const handleViewportChange = (e) => {
+        if (e.matches && navCapsule.classList.contains('open')) {
+            closeMenu();
+        }
+    };
+    if (typeof desktopMedia.addEventListener === 'function') {
+        desktopMedia.addEventListener('change', handleViewportChange);
+    }
 }
 
 /* ─── 3. Controlador del Video Hero (Pausa fuera de pantalla / pestaña oculta / reduced-motion) ─── */
@@ -286,11 +327,63 @@ function initSegmentedTabs() {
     });
 }
 
-/* ─── 6. Scrollspy para Subnavegación Sticky (servicios.html) ─── */
+/* ─── 6. Scrollspy y controles horizontales para Subnavegación Sticky (servicios.html) ─── */
 function initCatalogSubnavSpy() {
     const subnav = document.querySelector('.subnav-sticky');
     const subnavList = document.querySelector('.subnav-list');
     if (!subnav || !subnavList) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const scroller = subnav.querySelector('.subnav-scroller');
+    const prevBtn = scroller ? scroller.querySelector('.subnav-arrow--prev') : null;
+    const nextBtn = scroller ? scroller.querySelector('.subnav-arrow--next') : null;
+    let controlsRafId = null;
+
+    const updateScrollControls = () => {
+        controlsRafId = null;
+        if (!scroller) return;
+
+        const maxScrollLeft = subnavList.scrollWidth - subnavList.clientWidth;
+        const hasOverflow = maxScrollLeft > 2;
+        const canScrollLeft = hasOverflow && subnavList.scrollLeft > 2;
+        const canScrollRight = hasOverflow && subnavList.scrollLeft < maxScrollLeft - 2;
+
+        scroller.classList.toggle('can-scroll-left', canScrollLeft);
+        scroller.classList.toggle('can-scroll-right', canScrollRight);
+
+        if (prevBtn) prevBtn.hidden = !canScrollLeft;
+        if (nextBtn) nextBtn.hidden = !canScrollRight;
+    };
+
+    const scheduleControlsUpdate = () => {
+        if (controlsRafId !== null) return;
+        controlsRafId = window.requestAnimationFrame(updateScrollControls);
+    };
+
+    if (scroller) {
+        const scrollByStep = (direction) => {
+            const step = Math.round(subnavList.clientWidth * 0.7);
+            subnavList.scrollBy({
+                left: direction * step,
+                behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+            });
+        };
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => scrollByStep(-1));
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => scrollByStep(1));
+        }
+
+        subnavList.addEventListener('scroll', scheduleControlsUpdate, { passive: true });
+        window.addEventListener('resize', scheduleControlsUpdate, { passive: true });
+        window.addEventListener('load', updateScrollControls);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(updateScrollControls);
+        }
+        updateScrollControls();
+    }
 
     const links = Array.from(subnavList.querySelectorAll('.subnav-link[href^="#"]'));
     if (!links.length) return;
@@ -305,7 +398,6 @@ function initCatalogSubnavSpy() {
 
     if (!targets.length) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let currentActiveId = null;
     let rafId = null;
 
@@ -314,7 +406,7 @@ function initCatalogSubnavSpy() {
 
         const listRect = subnavList.getBoundingClientRect();
         const linkRect = activeLink.getBoundingClientRect();
-        const padding = 16;
+        const padding = 40;
 
         if (linkRect.left < listRect.left + padding) {
             const targetLeft = subnavList.scrollLeft + (linkRect.left - listRect.left) - padding;
@@ -501,4 +593,213 @@ function initWhatsAppForm() {
         const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
+}
+
+/* ─── 9. Visor protegido de constancias académicas (quien-soy.html) ─── */
+function initCertificateViewer() {
+    const dialog = document.getElementById('certViewerDialog');
+    const closeBtn = document.getElementById('certDialogClose');
+    const titleEl = document.getElementById('certDialogTitle');
+    const metaEl = document.getElementById('certDialogMeta');
+    const stageEl = document.getElementById('certStage');
+    const statusEl = document.getElementById('certStageStatus');
+    const canvasWrap = document.getElementById('certCanvasWrap');
+    const canvas = document.getElementById('certCanvas');
+    const triggers = document.querySelectorAll('.cert-view-btn[data-cert-src]');
+
+    if (!dialog || !canvas || !triggers.length) return;
+
+    const ctx = canvas.getContext('2d');
+    let lastTrigger = null;
+    let activeImage = null;
+    let loadToken = 0;
+    let resizeRafId = null;
+
+    const lockBackgroundScroll = () => {
+        document.documentElement.classList.add('modal-open');
+        document.body.classList.add('modal-open');
+    };
+
+    const unlockBackgroundScroll = () => {
+        document.documentElement.classList.remove('modal-open');
+        document.body.classList.remove('modal-open');
+    };
+
+    const clearCanvas = () => {
+        if (!ctx) return;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.width = 1;
+        canvas.height = 1;
+        canvas.style.removeProperty('width');
+        canvas.style.removeProperty('height');
+        canvas.style.removeProperty('aspect-ratio');
+    };
+
+    const renderCertificateToCanvas = (img) => {
+        if (!ctx || !img || !img.naturalWidth || !img.naturalHeight) return;
+
+        const naturalW = img.naturalWidth;
+        const naturalH = img.naturalHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+
+        const stageStyles = stageEl ? window.getComputedStyle(stageEl) : null;
+        const padX = stageStyles
+            ? (parseFloat(stageStyles.paddingLeft) || 0) + (parseFloat(stageStyles.paddingRight) || 0)
+            : 32;
+        const padY = stageStyles
+            ? (parseFloat(stageStyles.paddingTop) || 0) + (parseFloat(stageStyles.paddingBottom) || 0)
+            : 32;
+
+        const availW = stageEl && stageEl.clientWidth > padX
+            ? stageEl.clientWidth - padX - 4
+            : Math.min(window.innerWidth - 56, 880);
+
+        const maxDialogH = Math.floor(window.innerHeight * 0.92);
+        const headerEl = dialog.querySelector('.cert-dialog-header');
+        const headerH = headerEl ? headerEl.getBoundingClientRect().height : 72;
+        const availH = Math.max(
+            200,
+            Math.min(maxDialogH - 120, Math.floor(maxDialogH - headerH - padY - 6))
+        );
+
+        const fitScale = Math.min(1, availW / naturalW, availH / naturalH);
+        const cssWidth = Math.max(1, Math.floor(naturalW * fitScale));
+        const cssHeight = Math.max(1, Math.floor(naturalH * fitScale));
+
+        canvas.width = Math.round(cssWidth * dpr);
+        canvas.height = Math.round(cssHeight * dpr);
+        canvas.style.width = `${cssWidth}px`;
+        canvas.style.height = `${cssHeight}px`;
+        canvas.style.aspectRatio = `${naturalW} / ${naturalH}`;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.clearRect(0, 0, cssWidth, cssHeight);
+        ctx.drawImage(img, 0, 0, cssWidth, cssHeight);
+    };
+
+    const closeDialog = () => {
+        if (dialog.open) {
+            dialog.close();
+        }
+    };
+
+    const openCertificate = (triggerBtn) => {
+        const src = (triggerBtn.getAttribute('data-cert-src') || '').trim();
+        if (!CERTIFICATE_ASSET_WHITELIST.includes(src)) return;
+
+        const title = (triggerBtn.getAttribute('data-cert-title') || 'Constancia verificable').trim();
+        const issuer = (triggerBtn.getAttribute('data-cert-issuer') || '').trim();
+
+        lastTrigger = triggerBtn;
+        activeImage = null;
+        loadToken += 1;
+        const currentToken = loadToken;
+
+        if (titleEl) titleEl.textContent = title;
+        if (metaEl) metaEl.textContent = issuer;
+        canvas.setAttribute('aria-label', issuer ? `Constancia de ${title}, ${issuer}` : `Constancia de ${title}`);
+
+        clearCanvas();
+        if (canvasWrap) canvasWrap.hidden = true;
+        if (statusEl) {
+            statusEl.textContent = 'Cargando constancia...';
+            statusEl.hidden = false;
+        }
+
+        if (!dialog.open) {
+            if (typeof dialog.showModal === 'function') {
+                dialog.showModal();
+            } else {
+                dialog.setAttribute('open', '');
+            }
+        }
+        lockBackgroundScroll();
+
+        if (closeBtn) {
+            closeBtn.focus();
+        }
+
+        const img = new Image();
+        img.decoding = 'async';
+
+        img.onload = () => {
+            if (currentToken !== loadToken || !dialog.open) return;
+            activeImage = img;
+            if (statusEl) statusEl.hidden = true;
+            if (canvasWrap) canvasWrap.hidden = false;
+            window.requestAnimationFrame(() => {
+                if (currentToken !== loadToken || !dialog.open) return;
+                renderCertificateToCanvas(img);
+            });
+        };
+
+        img.onerror = () => {
+            if (currentToken !== loadToken || !dialog.open) return;
+            activeImage = null;
+            if (canvasWrap) canvasWrap.hidden = true;
+            if (statusEl) {
+                statusEl.textContent = 'No se pudo cargar la constancia en este momento.';
+                statusEl.hidden = false;
+            }
+        };
+
+        img.src = src;
+    };
+
+    triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            openCertificate(btn);
+        });
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeDialog);
+    }
+
+    // Cierre por clic en backdrop (fuera de .cert-dialog-surface)
+    dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) {
+            closeDialog();
+        }
+    });
+
+    // Capas de disuasión dentro del visor
+    dialog.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+    });
+
+    dialog.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+    });
+
+    dialog.addEventListener('copy', (e) => {
+        e.preventDefault();
+    });
+
+    // Limpieza, desbloqueo de scroll y restauración de foco al cerrar (botón, backdrop o Escape)
+    dialog.addEventListener('close', () => {
+        loadToken += 1;
+        activeImage = null;
+        clearCanvas();
+        unlockBackgroundScroll();
+
+        if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
+            lastTrigger.focus();
+        }
+        lastTrigger = null;
+    });
+
+    // Redibujo nítido al cambiar orientación o ancho de ventana mientras está abierto
+    window.addEventListener('resize', () => {
+        if (!dialog.open || !activeImage || resizeRafId !== null) return;
+        resizeRafId = window.requestAnimationFrame(() => {
+            resizeRafId = null;
+            if (dialog.open && activeImage) {
+                renderCertificateToCanvas(activeImage);
+            }
+        });
+    }, { passive: true });
 }
