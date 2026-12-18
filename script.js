@@ -58,7 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbarScroll();
     initAccessibleMobileMenu();
     initHeroVideoController();
+    initHeroSpotlight();
     initScrollReveal();
+    initPainsAccordion();
     initSegmentedTabs();
     initCatalogSubnavSpy();
     initUrlParamsPreselect();
@@ -238,6 +240,79 @@ function initHeroVideoController() {
     evaluatePlayback();
 }
 
+/* ─── 3.5 Efecto Linterna sobre el video Hero (solo Desktop con mouse y sin movimiento reducido) ─── */
+function initHeroSpotlight() {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+
+    const pointerQuery = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+    const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let rafId = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    const isEnabled = () => pointerQuery.matches && !reducedQuery.matches;
+
+    const writeCoords = () => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty('--hero-mx', `${Math.round(lastX - rect.left)}px`);
+        hero.style.setProperty('--hero-my', `${Math.round(lastY - rect.top)}px`);
+    };
+
+    const commit = () => {
+        rafId = null;
+        writeCoords();
+    };
+
+    const deactivate = () => {
+        if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        hero.classList.remove('is-spot-active');
+    };
+
+    const handlePointer = (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (!isEnabled()) {
+            deactivate();
+            return;
+        }
+
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        if (!hero.classList.contains('is-spot-active')) {
+            writeCoords();
+            hero.classList.add('is-spot-active');
+            return;
+        }
+
+        if (rafId === null) {
+            rafId = window.requestAnimationFrame(commit);
+        }
+    };
+
+    const handleMediaChange = () => {
+        if (!isEnabled()) {
+            deactivate();
+        }
+    };
+
+    hero.addEventListener('pointerenter', handlePointer, { passive: true });
+    hero.addEventListener('pointermove', handlePointer, { passive: true });
+    hero.addEventListener('pointerleave', deactivate, { passive: true });
+    window.addEventListener('blur', deactivate, { passive: true });
+
+    if (typeof pointerQuery.addEventListener === 'function') {
+        pointerQuery.addEventListener('change', handleMediaChange);
+    }
+    if (typeof reducedQuery.addEventListener === 'function') {
+        reducedQuery.addEventListener('change', handleMediaChange);
+    }
+}
+
 /* ─── 4. Animaciones suaves al entrar en pantalla ─── */
 function initScrollReveal() {
     const elements = document.querySelectorAll('.reveal');
@@ -262,6 +337,59 @@ function initScrollReveal() {
     );
 
     elements.forEach((el) => observer.observe(el));
+}
+
+/* ─── 4.5 Acordeón exclusivo en móvil (<= 768px) para los 6 diferenciales (#dolores) ─── */
+function initPainsAccordion() {
+    const grid = document.querySelector('#dolores .pains-grid');
+    if (!grid) return;
+
+    const items = Array.from(grid.querySelectorAll('.pain-card'))
+        .map((card) => ({
+            card,
+            trigger: card.querySelector('.pain-trigger')
+        }))
+        .filter((item) => item.trigger);
+
+    if (!items.length) return;
+
+    const mobileMedia = window.matchMedia('(max-width: 768px)');
+
+    const setExpanded = (item, expanded) => {
+        item.card.classList.toggle('is-open', expanded);
+        item.trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    };
+
+    const syncInteractiveMode = () => {
+        const isMobile = mobileMedia.matches;
+        items.forEach((item) => {
+            item.trigger.disabled = !isMobile;
+        });
+    };
+
+    items.forEach((currentItem) => {
+        currentItem.trigger.addEventListener('click', () => {
+            if (!mobileMedia.matches) return;
+
+            const isCurrentlyOpen = currentItem.trigger.getAttribute('aria-expanded') === 'true';
+
+            items.forEach((item) => {
+                if (item === currentItem) {
+                    setExpanded(item, !isCurrentlyOpen);
+                } else {
+                    setExpanded(item, false);
+                }
+            });
+        });
+    });
+
+    syncInteractiveMode();
+
+    if (typeof mobileMedia.addEventListener === 'function') {
+        mobileMedia.addEventListener('change', syncInteractiveMode);
+    } else if (typeof mobileMedia.addListener === 'function') {
+        mobileMedia.addListener(syncInteractiveMode);
+    }
 }
 
 /* ─── 5. Control Segmentado / Tabs Accesibles WAI-ARIA (servicios.html#modulos) ─── */

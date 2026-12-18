@@ -87,6 +87,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+    overflow-x: clip;
     min-width: 320px;
     -webkit-font-smoothing: antialiased;
 }
@@ -516,13 +517,20 @@ h1, h2, h3, h4 {
         color 0.18s var(--ease-out);
 }
 
-.btn svg {
+.btn svg,
+.btn-arrow {
     flex-shrink: 0;
     transition: transform 0.18s var(--ease-out);
 }
 
-.btn:hover svg {
-    transform: translateX(2px);
+.btn-arrow {
+    display: inline-block;
+    line-height: 1;
+}
+
+.btn:hover svg,
+.btn:hover .btn-arrow {
+    transform: translateX(3px);
 }
 
 .btn-lg {
@@ -755,7 +763,64 @@ h1, h2, h3, h4 {
     box-shadow: 0 16px 36px rgba(11, 15, 25, 0.1);
 }
 
-/* Cita limpia con filete lateral e inferior de 1px — sin caja anidada */
+/* Título interactivo (botón accesible en móvil <= 768px, texto plano en desktop > 768px) */
+.pain-solution {
+    margin: 0 0 1.1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.pain-trigger {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--fg-primary);
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+}
+
+.pain-trigger:disabled {
+    color: var(--fg-primary);
+    opacity: 1;
+    cursor: default;
+}
+
+.pain-trigger-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pain-trigger-icon {
+    display: none;
+}
+
+/* En escritorio (> 768px), las 6 cajas permanecen siempre abiertas sin depender de aria-expanded */
+.pain-panel {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+.pain-panel-inner,
+.pain-panel-content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cita limpia con filete lateral de 2px — sin caja anidada */
 .pain-problem {
     font-size: var(--text-body);
     font-style: italic;
@@ -763,18 +828,7 @@ h1, h2, h3, h4 {
     color: var(--fg-muted);
     border-left: 2px solid var(--fg-accent);
     padding: 0.1rem 0 0.1rem 0.95rem;
-    margin-bottom: 1.25rem;
-}
-
-.pain-solution {
-    font-size: var(--text-body);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--fg-primary);
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line-subtle);
-    margin-bottom: 0.45rem;
-    font-variant-numeric: tabular-nums;
+    margin-bottom: 1rem;
 }
 
 .pain-desc {
@@ -939,6 +993,15 @@ h1, h2, h3, h4 {
     font-variant-numeric: tabular-nums;
 }
 
+.pack-ideal {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-subtle);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--fg-primary);
+    line-height: 1.5;
+}
+
 .pack-summary {
     font-size: var(--text-body);
     color: var(--fg-secondary);
@@ -1063,7 +1126,20 @@ h1, h2, h3, h4 {
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 1.1rem;
+    gap: 1.25rem;
+}
+
+.services-anchor-line {
+    font-size: var(--text-body);
+    color: var(--fg-secondary);
+    line-height: 1.6;
+    max-width: 64ch;
+    font-variant-numeric: tabular-nums;
+}
+
+.services-anchor-line strong {
+    color: var(--fg-accent);
+    font-weight: 700;
 }
 
 .services-cta-note {
@@ -2224,11 +2300,12 @@ h1, h2, h3, h4 {
 
 /* ═══════════════════════════════════════════════════════════════════
    SECCIÓN PROYECTOS REALES EN PRODUCCIÓN (HOME — GALERÍA CLARA)
-   Separación de superficie sobre #ffffff + divisor 1px respecto a #metodo
+   Superficie limpia #ffffff bajo #servicios (oscuro) y separada por
+   contraste tonal + divisor 1px respecto a #metodo (.section-light)
    ═══════════════════════════════════════════════════════════════════ */
 .section-projects.section-light {
     background: #ffffff;
-    border-top: 1px solid #cfd8e6;
+    border-top: 1px solid rgba(11, 15, 25, 0.08);
     border-bottom: none;
 }
 
@@ -2589,7 +2666,7 @@ h1, h2, h3, h4 {
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 20%;
     display: block;
 }
 
@@ -2733,9 +2810,53 @@ h1, h2, h3, h4 {
 /* ═══════════════════════════════════════════════════════════════════
    FORMACIÓN Y AVALES VERIFICABLES + VISOR PROTEGIDO (quien-soy.html)
    ═══════════════════════════════════════════════════════════════════ */
+.cert-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.cert-main {
+    min-width: 0;
+}
+
+.cert-main .section-header--left {
+    margin-bottom: 2.25rem;
+}
+
 .cert-disclosure-wrap {
     max-width: 920px;
     margin: 0 auto;
+}
+
+.cert-main .cert-disclosure-wrap {
+    max-width: none;
+    margin: 0;
+}
+
+.cert-media {
+    position: sticky;
+    top: 100px;
+    min-width: 0;
+}
+
+.cert-portrait-frame {
+    margin: 0;
+    background: var(--surface-card);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+.cert-portrait-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
 }
 
 .cert-details {
@@ -3358,6 +3479,22 @@ dialog.cert-dialog::backdrop {
     }
 }
 
+@media (max-width: 900px) {
+    .cert-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .cert-main .section-header--left {
+        margin-bottom: 1.75rem;
+    }
+
+    .cert-media {
+        position: static;
+        top: auto;
+    }
+}
+
 @media (max-width: 768px) {
     :root {
         --header-height: 68px;
@@ -3513,6 +3650,11 @@ dialog.cert-dialog::backdrop {
         grid-template-columns: 1fr;
     }
 
+    /* Acordeón exclusivo para los 6 diferenciales (#dolores) en móvil <= 768px */
+    .pains-grid {
+        gap: 0.85rem;
+    }
+
     .section-pains,
     .section-services,
     .section-method,
@@ -3531,11 +3673,99 @@ dialog.cert-dialog::backdrop {
     .addon-card,
     .infra-group,
     .post-modality-card,
-    .pain-card,
     .tier-card,
     .credentials-block,
     .contact-form-box {
         padding: 1.5rem 1.25rem;
+    }
+
+    .pain-card {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .pain-card:hover {
+        transform: none;
+    }
+
+    .pain-card.is-open {
+        border-color: var(--line-accent);
+        box-shadow: 0 12px 28px rgba(0, 100, 125, 0.09);
+    }
+
+    .pain-solution {
+        margin: 0;
+        padding: 0;
+        border-bottom: none;
+    }
+
+    .pain-trigger {
+        min-height: 56px;
+        padding: 0.95rem 1.15rem;
+        cursor: pointer;
+        transition:
+            background-color 0.18s var(--ease-out),
+            color 0.18s var(--ease-out);
+    }
+
+    .pain-trigger:hover {
+        color: var(--fg-accent);
+    }
+
+    .pain-trigger:focus-visible {
+        outline-offset: -3px;
+        border-radius: var(--radius-lg);
+    }
+
+    .pain-trigger-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--line-subtle);
+        background: var(--surface-elevated);
+        color: var(--fg-accent);
+        transition:
+            transform 0.22s var(--ease-out),
+            background-color 0.18s var(--ease-out),
+            border-color 0.18s var(--ease-out),
+            color 0.18s var(--ease-out);
+    }
+
+    .pain-trigger[aria-expanded="true"] .pain-trigger-icon {
+        transform: rotate(180deg);
+        background: var(--surface-tint);
+        border-color: var(--line-accent);
+    }
+
+    .pain-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            grid-template-rows 0.24s var(--ease-out),
+            opacity 0.2s var(--ease-out),
+            visibility 0.24s var(--ease-out);
+    }
+
+    .pain-card.is-open .pain-panel {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .pain-panel-inner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .pain-panel-content {
+        padding: 1rem 1.15rem 1.25rem;
+        border-top: 1px solid var(--line-subtle);
     }
 
     .cert-row {
@@ -3603,6 +3833,11 @@ dialog.cert-dialog::backdrop {
     .project-media:hover .project-screenshot,
     .project-media:focus-visible .project-screenshot {
         transform: none;
+    }
+
+    .pain-panel,
+    .pain-trigger-icon {
+        transition: none !important;
     }
 }
 

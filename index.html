@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MarCar — Acción de Marca | Desarrollo Web Llave en Mano, Diseño e IA</title>
+    <title>MarCar: Acción de Marca | Desarrollo Web Llave en Mano, Diseño e IA</title>
     <meta name="description" content="Construimos tu Sucursal Digital llave en mano en Argentina: packs web desde $240.000 ARS, SEO Local en Google Maps, eCommerce sin comisiones y automatización IA con n8n.">
     <meta name="keywords" content="MarCar, Acción de Marca, Martín Carvajal Naval, packs web Argentina, desarrollo web llave en mano, SEO local Google Maps, WooCommerce sin comisiones, automatización IA n8n, La Pampa">
     <meta name="author" content="Martín M. Carvajal Naval">
@@ -14,28 +14,31 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_AR">
-    <meta property="og:site_name" content="MarCar — Acción de Marca">
+    <meta property="og:site_name" content="MarCar: Acción de Marca">
     <meta property="og:url" content="https://m1m9c7n2.github.io/MarCar/">
-    <meta property="og:title" content="MarCar — Acción de Marca | Tu Sucursal Digital Llave en Mano">
+    <meta property="og:title" content="MarCar: Acción de Marca | Tu Sucursal Digital Llave en Mano">
     <meta property="og:description" content="Diseño visual, desarrollo web y automatización con IA en una sola mano. Precios claros en ARS y mantenimiento mensual opcional desde $0.">
     <meta property="og:image" content="https://m1m9c7n2.github.io/MarCar/assets/hero-marcar-cyber.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MarCar — Acción de Marca | Tu Sucursal Digital Llave en Mano">
+    <meta property="twitter:title" content="MarCar: Acción de Marca | Tu Sucursal Digital Llave en Mano">
     <meta name="twitter:description" content="Diseño visual, desarrollo web y automatización con IA en una sola mano. Precios claros en ARS y mantenimiento mensual opcional desde $0.">
     <meta name="twitter:image" content="https://m1m9c7n2.github.io/MarCar/assets/hero-marcar-cyber.jpg">
 
-    <!-- Fonts: Inter + Instrument Serif -->
+    <!-- Fonts: Inter (400, 500, 700) + Instrument Serif -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700&display=swap">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/logo-marcar.png">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Progressive enhancement flag (mantiene contenido visible sin JS) -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Styles (Hoja limpia Hallmark custom para index.html) -->
+    <link rel="stylesheet" href="index.css">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -52,7 +55,12 @@
           "description": "Estudio creativo, desarrollo web llave en mano, SEO local en Google Maps, tiendas online sin comisiones y automatización con inteligencia artificial en Argentina.",
           "telephone": "+54-2954-591782",
           "email": "m1m9c7n2@gmail.com",
-          "priceRange": "$240.000 - $1.280.000 ARS",
+          "priceRange": "Desde $240.000 ARS",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Packs Web Llave en Mano MarCar",
+            "url": "https://m1m9c7n2.github.io/MarCar/servicios.html"
+          },
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Santa Rosa",
@@ -95,7 +103,7 @@
     <header class="site-header" id="navbar">
         <div class="nav-wrapper">
             <a href="#hero" class="brand-pill" aria-label="MarCar, ir al inicio">
-                <img src="assets/Isologo_MarCar_apaisado_01.png" alt="MarCar, Acción de marca" class="brand-logo-apaisado">
+                <img src="assets/Isologo_MarCar_apaisado_01.png" alt="MarCar, Acción de marca" class="brand-logo-apaisado" width="1800" height="796">
             </a>
 
             <nav class="nav-capsule" aria-label="Navegación principal">
@@ -117,7 +125,7 @@
 
     <main>
         <!-- ═══════════════════════════════════════════════════ -->
-        <!-- 00. HERO SECTION (Video de Fondo — Oscuro)          -->
+        <!-- 00. HERO SECTION (Híbrido Desktop + Móvil 100svh)   -->
         <!-- ═══════════════════════════════════════════════════ -->
         <section class="hero section" id="hero" aria-label="Presentación principal de MarCar">
             <div class="hero-media" aria-hidden="true">
@@ -137,20 +145,20 @@
 
             <div class="hero-container">
                 <div class="hero-copy-col">
-                    <h1 class="hero-title hero-enter">
+                    <h1 class="hero-title">
                         Tu Sucursal Digital, <span class="serif-italic">llave en mano.</span>
                     </h1>
 
-                    <p class="hero-description hero-enter">
-                        Identidad visual, desarrollo web e IA en una sola mano. Precios claros en pesos y <strong>mantenimiento mensual opcional desde $0</strong>.
+                    <p class="hero-description">
+                        Identidad visual, desarrollo web e IA en una sola mano: precios claros en pesos y <strong>mantenimiento mensual opcional desde $0</strong>.
                     </p>
                 </div>
 
                 <div class="hero-actions-col">
-                    <div class="hero-actions hero-enter">
+                    <div class="hero-actions">
                         <a href="#contacto" class="btn btn-primary">
                             <span>Solicitar Auditoría</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </a>
                         <a href="#servicios" class="btn btn-secondary">
                             <span>Ver Packs y Precios</span>
@@ -161,64 +169,142 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════════ -->
-        <!-- 01. LOS 6 DOLORES DEL MERCADO ARGENTINO (CLARO)     -->
+        <!-- 01. LOS 6 DOLORES DEL MERCADO ARGENTINO (MATRIZ)    -->
         <!-- ═══════════════════════════════════════════════════ -->
         <section class="section section-pains section-light" id="dolores">
             <div class="container">
                 <div class="section-header reveal">
-                    <h2 class="section-title">No somos una agencia tradicional. <span class="serif-italic accent-text-dark">Venimos a romper su modelo.</span></h2>
+                    <h2 class="section-title">No somos una agencia tradicional. Venimos a romper su modelo.</h2>
                     <p class="section-subtitle">
                         Eliminamos las 6 trabas con las que las agencias tradicionales frenan a profesionales, comercios y PyMEs en Argentina.
                     </p>
                 </div>
 
                 <div class="pains-grid">
-                    <article class="pain-card reveal">
-                        <p class="pain-problem">«Me cobran alquiler mensual de hosting y mantenimiento aunque venda poco.»</p>
-                        <h3 class="pain-solution">Sin Abonos Mensuales Obligatorios</h3>
-                        <p class="pain-desc">Desde $0 de servidor en nuestra etapa inicial Lean y packs web propios sin abonos mensuales obligatorios: renovás dominio y alojamiento una vez al año.</p>
+                    <article class="pain-card is-open reveal">
+                        <h3 class="pain-solution">
+                            <button type="button" class="pain-trigger" id="pain-trigger-1" aria-expanded="true" aria-controls="pain-panel-1">
+                                <span class="pain-trigger-title">Sin Abonos Mensuales Obligatorios</span>
+                                <span class="pain-trigger-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="pain-panel" id="pain-panel-1" role="region" aria-labelledby="pain-trigger-1">
+                            <div class="pain-panel-inner">
+                                <div class="pain-panel-content">
+                                    <p class="pain-problem">«Me cobran alquiler mensual de hosting y mantenimiento aunque venda poco.»</p>
+                                    <p class="pain-desc">Desde $0 de servidor en nuestra etapa inicial Lean y packs web propios sin abonos mensuales obligatorios: renovás dominio y alojamiento una vez al año.</p>
+                                </div>
+                            </div>
+                        </div>
                     </article>
 
                     <article class="pain-card reveal">
-                        <p class="pain-problem">«No tengo mis claves y me cobran cada vez que quiero cambiar un precio.»</p>
-                        <h3 class="pain-solution">Soberanía Digital Total</h3>
-                        <p class="pain-desc">El sistema es 100% tuyo. Recibís el 100% de tus credenciales (incluido tu dominio) junto con capacitación práctica para editar textos, precios o fotos cuando quieras.</p>
+                        <h3 class="pain-solution">
+                            <button type="button" class="pain-trigger" id="pain-trigger-2" aria-expanded="false" aria-controls="pain-panel-2">
+                                <span class="pain-trigger-title">Soberanía Digital Total</span>
+                                <span class="pain-trigger-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="pain-panel" id="pain-panel-2" role="region" aria-labelledby="pain-trigger-2">
+                            <div class="pain-panel-inner">
+                                <div class="pain-panel-content">
+                                    <p class="pain-problem">«No tengo mis claves y me cobran cada vez que quiero cambiar un precio.»</p>
+                                    <p class="pain-desc">El sistema es 100% tuyo. Recibís el 100% de tus credenciales (incluido tu dominio) junto con capacitación práctica para editar textos, precios o fotos cuando quieras.</p>
+                                </div>
+                            </div>
+                        </div>
                     </article>
 
                     <article class="pain-card reveal">
-                        <p class="pain-problem">«Subo historias a Instagram todo el día, pero en Google en mi ciudad no existo.»</p>
-                        <h3 class="pain-solution">Donde está la Intención de Compra</h3>
-                        <p class="pain-desc">En redes se entretienen; en Google Maps buscan para comprar. Posicionamos tu ficha local y datos estructurados conectados directo a tu web y WhatsApp.</p>
+                        <h3 class="pain-solution">
+                            <button type="button" class="pain-trigger" id="pain-trigger-3" aria-expanded="false" aria-controls="pain-panel-3">
+                                <span class="pain-trigger-title">Donde está la Intención de Compra</span>
+                                <span class="pain-trigger-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="pain-panel" id="pain-panel-3" role="region" aria-labelledby="pain-trigger-3">
+                            <div class="pain-panel-inner">
+                                <div class="pain-panel-content">
+                                    <p class="pain-problem">«Subo historias a Instagram todo el día, pero en Google en mi ciudad no existo.»</p>
+                                    <p class="pain-desc">En redes se entretienen; en Google Maps buscan para comprar. Posicionamos tu ficha local y datos estructurados conectados directo a tu web y WhatsApp.</p>
+                                </div>
+                            </div>
+                        </div>
                     </article>
 
                     <article class="pain-card reveal">
-                        <p class="pain-problem">«Contesto WhatsApp a las 11 de la noche y pierdo ventas por demora.»</p>
-                        <h3 class="pain-solution">WhatsApp Pro + Automatización IA</h3>
-                        <p class="pain-desc">Armamos links directos por servicio, catálogo y respuestas rápidas. Al escalar, sumamos flujos en n8n y chatbots que atienden 24/7 sin perder calidez.</p>
+                        <h3 class="pain-solution">
+                            <button type="button" class="pain-trigger" id="pain-trigger-4" aria-expanded="false" aria-controls="pain-panel-4">
+                                <span class="pain-trigger-title">WhatsApp Pro + Automatización IA</span>
+                                <span class="pain-trigger-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="pain-panel" id="pain-panel-4" role="region" aria-labelledby="pain-trigger-4">
+                            <div class="pain-panel-inner">
+                                <div class="pain-panel-content">
+                                    <p class="pain-problem">«Contesto WhatsApp a las 11 de la noche y pierdo ventas por demora.»</p>
+                                    <p class="pain-desc">Armamos links directos por servicio, catálogo y respuestas rápidas. Al escalar, sumamos flujos en n8n y chatbots que atienden 24/7 sin perder calidez.</p>
+                                </div>
+                            </div>
+                        </div>
                     </article>
 
                     <article class="pain-card reveal">
-                        <p class="pain-problem">«Pagué una tienda compleja antes de tiempo y a los 6 meses quedó rota.»</p>
-                        <h3 class="pain-solution">Primero Facturás, Después Escalás</h3>
-                        <p class="pain-desc">Empezamos con la estructura exacta que tu negocio necesita hoy y sumamos tienda online o automatización recién cuando el volumen de ventas lo justifica.</p>
+                        <h3 class="pain-solution">
+                            <button type="button" class="pain-trigger" id="pain-trigger-5" aria-expanded="false" aria-controls="pain-panel-5">
+                                <span class="pain-trigger-title">Primero Facturás, Después Escalás</span>
+                                <span class="pain-trigger-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="pain-panel" id="pain-panel-5" role="region" aria-labelledby="pain-trigger-5">
+                            <div class="pain-panel-inner">
+                                <div class="pain-panel-content">
+                                    <p class="pain-problem">«Pagué una tienda compleja antes de tiempo y a los 6 meses quedó rota.»</p>
+                                    <p class="pain-desc">Empezamos con la estructura exacta que tu negocio necesita hoy y sumamos tienda online o automatización recién cuando el volumen de ventas lo justifica.</p>
+                                </div>
+                            </div>
+                        </div>
                     </article>
 
                     <article class="pain-card reveal">
-                        <p class="pain-problem">«Coordinar diseñador, programador y marketing por separado es un caos.»</p>
-                        <h3 class="pain-solution">Dirección Integral en una Sola Mano</h3>
-                        <p class="pain-desc">Dirección de arte, desarrollo web, SEO local e inteligencia artificial bajo una misma cabeza estratégica. Cero intermediarios y cero fricción.</p>
+                        <h3 class="pain-solution">
+                            <button type="button" class="pain-trigger" id="pain-trigger-6" aria-expanded="false" aria-controls="pain-panel-6">
+                                <span class="pain-trigger-title">Dirección Integral en una Sola Mano</span>
+                                <span class="pain-trigger-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </span>
+                            </button>
+                        </h3>
+                        <div class="pain-panel" id="pain-panel-6" role="region" aria-labelledby="pain-trigger-6">
+                            <div class="pain-panel-inner">
+                                <div class="pain-panel-content">
+                                    <p class="pain-problem">«Coordinar diseñador, programador y marketing por separado es un caos.»</p>
+                                    <p class="pain-desc">Dirección de arte, desarrollo web, SEO local e inteligencia artificial bajo una misma cabeza estratégica. Cero intermediarios y cero fricción.</p>
+                                </div>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════ -->
-        <!-- 02. PACKS WEB PRINCIPALES (TEASER DE CONVERSIÓN)    -->
+        <!-- 02. PACKS WEB PRINCIPALES (CARBÓN SÓLIDO)           -->
         <!-- ═══════════════════════════════════════════════════ -->
         <section class="section section-services section-dark" id="servicios">
             <div class="container">
                 <div class="section-header reveal">
-                    <h2 class="section-title">Tu Sucursal Digital lista para vender, <span class="serif-italic accent-text">sin alquileres mensuales.</span></h2>
+                    <h2 class="section-title">Tu Sucursal Digital lista para vender, sin alquileres mensuales.</h2>
                     <p class="section-subtitle">
                         Todos nuestros packs llave en mano incluyen diseño, desarrollo, puesta en marcha, dominio .com por el primer año y 15% de bonificación respecto al tarifario modular.
                     </p>
@@ -232,32 +318,22 @@
                                 <h3 class="pack-name">Pack 1 · Inicial Express</h3>
                             </div>
 
-                            <div class="pack-pricing">
-                                <div class="pack-price-row">
-                                    <span class="pack-price-amount">$480.000</span>
-                                    <span class="pack-price-currency">ARS</span>
-                                </div>
-                                <p class="pack-price-meta">
-                                    <span class="pack-price-list">Lista $565.000</span> ·
-                                    <span class="pack-price-save">Ahorrás $85.000 (-15%)</span>
-                                </p>
-                                <p class="pack-renewal">Renovación estimada (valor actual): $110.000 ARS / año* · Mensual $0 opcional</p>
-                            </div>
+                            <p class="pack-ideal">Ideal para profesionales independientes, oficios, técnicos y consultores.</p>
 
                             <p class="pack-summary">
-                                Para profesionales independientes, oficios, técnicos y consultores que buscan diseño y código a medida liviano y ultrarrápido (identidad 100% propia) para derivar consultas a WhatsApp sin pagar servidor mensual.
+                                Resuelve tu presencia profesional con una web liviana y ultrarrápida a medida para derivar consultas directo a WhatsApp sin pagar servidor mensual.
                             </p>
 
                             <ul class="pack-features">
-                                <li><strong>Diseño y código a medida liviano y ultrarrápido</strong> de 5 a 6 secciones con identidad 100% propia para celular.</li>
-                                <li><strong>Infraestructura cloud estática sin costo mensual de servidor</strong> con certificado SSL incluido.</li>
+                                <li><strong>Diseño y código a medida (5 a 6 secciones)</strong> con identidad 100% propia pensada para celular.</li>
+                                <li><strong>Infraestructura cloud estática sin costo mensual de servidor</strong> y certificado SSL incluido.</li>
                                 <li><strong>Botón WhatsApp con mensaje prearmado</strong>, mapa interactivo y formulario.</li>
-                                <li><strong>Dominio .com incluido el Año 1</strong> (adaptable a .com.ar o con descuento equivalente si ya tenés dominio propio).</li>
+                                <li><strong>Dominio .com incluido el Año 1</strong> (adaptable a .com.ar o descuento si ya tenés dominio).</li>
                             </ul>
                         </div>
 
                         <div class="pack-card-footer">
-                            <a href="?pack=pack1&amp;modality=llave_en_mano#contacto" class="pack-select-link" data-select-pack="pack1">Solicitar Pack 1 Inicial</a>
+                            <a href="servicios.html#packs" class="pack-select-link">Ver alcance y precio</a>
                         </div>
                     </article>
 
@@ -269,33 +345,22 @@
                                 <p class="pack-featured-note">Opción más elegida</p>
                             </div>
 
-                            <div class="pack-pricing">
-                                <div class="pack-price-row">
-                                    <span class="pack-price-amount">$660.000</span>
-                                    <span class="pack-price-currency">ARS</span>
-                                </div>
-                                <p class="pack-price-meta">
-                                    <span class="pack-price-list">Lista $776.000</span> ·
-                                    <span class="pack-price-save">Ahorrás $116.000 (-15%)</span>
-                                </p>
-                                <p class="pack-renewal">Renovación estimada (valor actual): $160.000 ARS / año* · Mensual $0 opcional</p>
-                            </div>
+                            <p class="pack-ideal">Ideal para comercios, estudios y servicios locales que buscan clientes en su ciudad.</p>
 
                             <p class="pack-summary">
-                                Para comercios, estudios y servicios locales que necesitan aparecer en Google Maps en su ciudad y usar correos corporativos propios.
+                                Posicioná tu negocio en Google y Google Maps frente a personas listas para comprar, con el respaldo de correos corporativos propios.
                             </p>
 
                             <ul class="pack-features">
                                 <li><strong>Landing Page Pro a medida (5 a 6 secciones)</strong> con estructura optimizada para Google (SEO).</li>
-                                <li><strong>SEO Local + Google Maps + Configuración interna para Google:</strong> datos estructurados para que el buscador identifique tu rubro, ubicación y servicios y te muestre mejor en Google y Maps.</li>
+                                <li><strong>SEO Local y Google Maps:</strong> ficha optimizada y datos estructurados para destacar por rubro y ubicación.</li>
                                 <li><strong>Alojamiento web gestionado por 1 año</strong> con SSL y backups base.</li>
-                                <li><strong>Hasta 2 casillas de correo corporativo</strong> (<code>contacto@tumarca.com</code>).</li>
-                                <li><strong>Dominio .com incluido el Año 1.</strong></li>
+                                <li><strong>Hasta 2 casillas de correo corporativo</strong> (<code>contacto@tumarca.com</code>) y dominio .com el Año 1.</li>
                             </ul>
                         </div>
 
                         <div class="pack-card-footer">
-                            <a href="?pack=pack2&amp;modality=llave_en_mano#contacto" class="pack-select-link" data-select-pack="pack2">Solicitar Pack 2 Profesional</a>
+                            <a href="servicios.html#packs" class="pack-select-link">Ver alcance y precio</a>
                         </div>
                     </article>
 
@@ -306,141 +371,71 @@
                                 <h3 class="pack-name">Pack 3 · Institucional Autogestionable</h3>
                             </div>
 
-                            <div class="pack-pricing">
-                                <div class="pack-price-row">
-                                    <span class="pack-price-amount">$1.040.000</span>
-                                    <span class="pack-price-currency">ARS</span>
-                                </div>
-                                <p class="pack-price-meta">
-                                    <span class="pack-price-list">Lista $1.224.000</span> ·
-                                    <span class="pack-price-save">Ahorrás $184.000 (-15%)</span>
-                                </p>
-                                <p class="pack-renewal">Renovación estimada (valor actual): $160.000 ARS / año* · Mensual $0 opcional</p>
-                            </div>
+                            <p class="pack-ideal">Ideal para PyMEs, empresas e instituciones con múltiples áreas o servicios.</p>
 
                             <p class="pack-summary">
-                                Para PyMEs, empresas e instituciones con múltiples áreas que necesitan actualizar precios, textos o novedades por cuenta propia.
+                                Ordená toda tu oferta en un sitio multipágina profesional y actualizá precios, textos, fotos o novedades por cuenta propia cuando lo necesites.
                             </p>
 
                             <ul class="pack-features">
-                                <li><strong>Web Institucional Multipágina a medida</strong> (4 a 6 vistas).</li>
-                                <li><strong>Panel Autogestionable:</strong> editá textos, precios, fotos o novedades con usuario y contraseña sin tocar código.</li>
-                                <li><strong>SEO Local + Alojamiento 1 año</strong> y hasta 2 correos corporativos.</li>
+                                <li><strong>Web Institucional Multipágina a medida</strong> (4 a 6 vistas independientes).</li>
+                                <li><strong>Panel Autogestionable:</strong> editá contenidos con usuario y contraseña sin tocar código.</li>
+                                <li><strong>SEO Local, alojamiento por 1 año, hasta 2 correos</strong> y dominio .com el Año 1.</li>
                                 <li><strong>Capacitación en vivo (2 sesiones grabadas)</strong> más manual PDF propio.</li>
-                                <li><strong>Dominio .com incluido el Año 1.</strong></li>
                             </ul>
                         </div>
 
                         <div class="pack-card-footer">
-                            <a href="?pack=pack3&amp;modality=llave_en_mano#contacto" class="pack-select-link" data-select-pack="pack3">Solicitar Pack 3 Institucional</a>
+                            <a href="servicios.html#packs" class="pack-select-link">Ver alcance y precio</a>
                         </div>
                     </article>
                 </div>
 
-                <!-- FRANJA COMPACTA DE SOLUCIONES COMPLEMENTARIAS -->
+                <!-- POZO TONAL DE SOLUCIONES COMPLEMENTARIAS -->
                 <div class="complementary-strip reveal">
                     <div class="complementary-grid">
                         <div class="complementary-item">
                             <h3 class="complementary-title">Escalón 0 · Despegue Lean</h3>
-                            <span class="complementary-price">$240.000 ARS · Servidor $0/año</span>
+                            <span class="complementary-price">Puerta de entrada ágil · Servidor $0/año</span>
                             <p class="complementary-desc">Web One-Page ágil de edición simple sin costo mensual de servidor, ficha de Google Maps optimizada, WhatsApp Business con catálogo y guía en video con Plantillas de Prompts IA a medida.</p>
                         </div>
 
                         <div class="complementary-item">
                             <h3 class="complementary-title">Venta Online y Tienda Propia</h3>
-                            <span class="complementary-price">Desde +$140.000 hasta Pack 4 ($1.280.000 ARS)</span>
+                            <span class="complementary-price">Catálogo a WhatsApp, Tiendanube o WooCommerce</span>
                             <p class="complementary-desc">Catálogo Web con pedido directo a WhatsApp, Setup Profesional en Tiendanube / Empretienda, o Pack 4 Tienda Propia 100% operativa con herramientas confiables sin costo de licencia, MercadoPago y 0% comisión de plataforma por venta.</p>
                         </div>
 
                         <div class="complementary-item">
                             <h3 class="complementary-title">Identidad MVP, Turnos e IA (n8n)</h3>
-                            <span class="complementary-price">Desde $66.000 ARS (tarifa Cliente Web)</span>
+                            <span class="complementary-price">Módulos escalables · Tarifa preferencial Cliente Web</span>
                             <p class="complementary-desc">Diseño o rescate de marca base + QR, agenda de reservas online, chatbots WhatsApp 24/7 y producción audiovisual o sonora propia.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- ÚNICO CTA PRIMARIO PROTAGONISTA DE LA SECCIÓN -->
+                <!-- LÍNEA ANCLA COMERCIAL + CTA HACIA CATÁLOGO -->
                 <div class="services-cta-bar reveal">
-                    <p class="services-cta-note">¿Querés comparar alcances exactos, qué incluye cada opción y cómo operamos después de la entrega?</p>
-                    <a href="servicios.html" class="btn btn-primary btn-lg">
-                        <span>Ver catálogo completo, alcances y precios</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <p class="services-anchor-line">
+                        Soluciones llave en mano desde <strong>$240.000 ARS</strong> · Pago único 50/50, sin abonos mensuales obligatorios.
+                    </p>
+                    <a href="servicios.html" class="btn btn-primary">
+                        <span>Explorar Packs y Precios</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
-                    <p class="pack-renewal">*Los valores de renovación anual se expresan a tarifa vigente al día de hoy como referencia. Al cumplirse el año se calculan según tarifas vigentes (<a href="servicios.html#condiciones" class="accent-text">ver condiciones comerciales</a>).</p>
                 </div>
             </div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════ -->
-        <!-- 03. MÉTODO Y FILOSOFÍA (FONDO CLARO)                -->
-        <!-- ═══════════════════════════════════════════════════ -->
-        <section class="section section-method section-light" id="metodo">
-            <div class="container">
-                <div class="method-split">
-                    <div class="method-visual reveal">
-                        <div class="image-frame">
-                            <img src="assets/Shot_-_back_202606041534.jpeg" alt="Filosofía MarCar: Impulso creativo en el fondo, rigor ejecutivo en la forma" loading="lazy" width="800" height="450">
-                            <div class="image-caption">
-                                <span>Filosofía MarCar</span>
-                                <strong>Impulso creativo en el fondo · Rigor ejecutivo en la forma</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="method-copy reveal">
-                        <h2 class="section-title">Abrir una web es abrir tu <span class="serif-italic accent-text-dark">Sucursal Digital.</span></h2>
-                        <p class="method-text">
-                            Una web no es un folleto colgado en internet: <strong>es una sucursal activa de tu negocio</strong>. Si algo no te va a funcionar, preferimos decírtelo antes de empezar. <strong>Tu éxito es mi mejor reseña.</strong>
-                        </p>
-                        <p class="method-text">
-                            Cada proyecto integra <strong>más de 30 años de trayectoria en arte, diseño, código e IA</strong> y experiencia en proyectos de alta exigencia para marcas como <strong>Toyota, Personal, Chandon, River Plate y La Rural</strong>, aplicada con precios claros y trato directo para PyMEs de toda la Argentina.
-                        </p>
-
-                        <div class="roadmap-mini">
-                            <div class="roadmap-step">
-                                <span class="roadmap-num">01</span>
-                                <div>
-                                    <h4>Diagnóstico y Relevamiento Crítico</h4>
-                                    <p>Auditamos qué tenés hoy (dominio, fotos, redes) y separamos lo esencial de los gastos innecesarios.</p>
-                                </div>
-                            </div>
-                            <div class="roadmap-step">
-                                <span class="roadmap-num">02</span>
-                                <div>
-                                    <h4>Construcción e Integración (1 a 2 semanas)</h4>
-                                    <p>Diseñamos la identidad, programamos el sitio, optimizamos Google Maps y activamos WhatsApp Business o automatizaciones IA.</p>
-                                </div>
-                            </div>
-                            <div class="roadmap-step">
-                                <span class="roadmap-num">03</span>
-                                <div>
-                                    <h4>Entrega de Llaves y Evolución</h4>
-                                    <p>Recibís el 100% de tus credenciales, guía de uso o capacitación y libertad total para autogestionar o delegar mantenimiento.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="method-cta-row">
-                            <a href="quien-soy.html" class="btn btn-dark-outline">
-                                <span>Conocer al Fundador y su Trayectoria</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════ -->
-        <!-- 04. PROYECTOS REALES EN PRODUCCIÓN (GALERÍA CLARA)  -->
+        <!-- 03. PROYECTOS REALES EN PRODUCCIÓN (VITRINA CLARA)  -->
         <!-- ═══════════════════════════════════════════════════ -->
         <section class="section section-projects section-light" id="proyectos">
             <div class="container">
                 <div class="section-header reveal">
-                    <h2 class="section-title">Proyectos reales <span class="serif-italic accent-text-dark">en producción.</span></h2>
+                    <h2 class="section-title">Proyectos reales en producción.</h2>
                     <p class="section-subtitle">
-                        Tres niveles concretos de solución: desde una plataforma integral con IA hasta sitios veloces con inversión única y $0 mensual de servidor.
+                        Tres niveles concretos de solución: desde una plataforma integral con IA hasta sitios veloces con inversión única y sin abono mensual de servidor.
                     </p>
                 </div>
 
@@ -449,8 +444,8 @@
                     <article class="project-card project-card--flagship reveal">
                         <div class="project-flagship-info">
                             <div class="project-flagship-head">
-                                <p class="project-level">Caso Insignia · Plataforma Integral &amp; IA</p>
                                 <h3 class="project-title project-title--flagship">AutoDonde.com</h3>
+                                <p class="project-level">Caso insignia · Plataforma integral e IA</p>
                                 <p class="project-domain">autodonde.com</p>
                             </div>
 
@@ -460,7 +455,8 @@
 
                             <div class="project-actions">
                                 <a href="https://autodonde.com/" class="project-link-primary" target="_blank" rel="noopener noreferrer">
-                                    Visitar AutoDonde.com ↗
+                                    <span>Visitar AutoDonde.com</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                                 </a>
                                 <a href="?pack=ia#contacto" class="project-link-secondary" data-select-pack="ia">
                                     Proyecto a medida
@@ -483,29 +479,32 @@
                     <!-- Proyectos 2 y 3: Referencias de Pack 1 y Escalón 0 -->
                     <div class="projects-secondary-grid">
                         <article class="project-card reveal">
-                            <a href="https://m1m9c7n2.github.io/Consultorio-Dra-Caminos/" class="project-media" target="_blank" rel="noopener noreferrer" aria-label="Visitar Consultorio Dra. Adriana Caminos en una pestaña nueva">
-                                <img
-                                    class="project-screenshot"
-                                    src="assets/portfolio_sitios/portfolio-consultorio-dra-caminos.webp"
-                                    alt="Captura de pantalla del sitio Consultorio Dra. Adriana Caminos"
-                                    width="1200"
-                                    height="613"
-                                    loading="lazy"
-                                    decoding="async">
-                            </a>
+                            <div>
+                                <a href="https://m1m9c7n2.github.io/Consultorio-Dra-Caminos/" class="project-media" target="_blank" rel="noopener noreferrer" aria-label="Visitar Consultorio Dra. Adriana Caminos en una pestaña nueva">
+                                    <img
+                                        class="project-screenshot"
+                                        src="assets/portfolio_sitios/portfolio-consultorio-dra-caminos.webp"
+                                        alt="Captura de pantalla del sitio Consultorio Dra. Adriana Caminos"
+                                        width="1200"
+                                        height="613"
+                                        loading="lazy"
+                                        decoding="async">
+                                </a>
 
-                            <div class="project-card-content">
-                                <p class="project-level">Referencia Pack 1 · Inicial Express (Demo funcional)</p>
-                                <h3 class="project-title">Consultorio Dra. Adriana Caminos</h3>
-                                <p class="project-domain">m1m9c7n2.github.io/Consultorio-Dra-Caminos</p>
-                                <p class="project-summary">
-                                    Landing page profesional a medida para consultorio médico, pensada para cargar al instante en celular, ordenar servicios y derivar turnos directo a WhatsApp sin abono mensual de servidor.
-                                </p>
+                                <div class="project-card-content">
+                                    <h3 class="project-title">Consultorio Dra. Adriana Caminos</h3>
+                                    <p class="project-level">Referencia Pack 1 · Inicial Express (Demo funcional)</p>
+                                    <p class="project-domain">m1m9c7n2.github.io/Consultorio-Dra-Caminos</p>
+                                    <p class="project-summary">
+                                        Landing page profesional a medida para consultorio médico, pensada para cargar al instante en celular, ordenar servicios y derivar turnos directo a WhatsApp sin abono mensual de servidor.
+                                    </p>
+                                </div>
                             </div>
 
                             <div class="project-actions">
                                 <a href="https://m1m9c7n2.github.io/Consultorio-Dra-Caminos/" class="project-link-primary" target="_blank" rel="noopener noreferrer">
-                                    Ver sitio ↗
+                                    <span>Visitar sitio</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                                 </a>
                                 <a href="?pack=pack-1#contacto" class="project-link-secondary" data-select-pack="pack-1">
                                     Quiero un sitio así
@@ -514,29 +513,32 @@
                         </article>
 
                         <article class="project-card reveal">
-                            <a href="https://sites.google.com/view/alquilertemporariolodenegrita/home" class="project-media" target="_blank" rel="noopener noreferrer" aria-label="Visitar Alquiler Temporario Lo de Negrita en una pestaña nueva">
-                                <img
-                                    class="project-screenshot"
-                                    src="assets/portfolio_sitios/portfolio-lo-de-negrita.webp"
-                                    alt="Captura de pantalla del sitio Alquiler Temporario Lo de Negrita"
-                                    width="1200"
-                                    height="613"
-                                    loading="lazy"
-                                    decoding="async">
-                            </a>
+                            <div>
+                                <a href="https://sites.google.com/view/alquilertemporariolodenegrita/home" class="project-media" target="_blank" rel="noopener noreferrer" aria-label="Visitar Alquiler Temporario Lo de Negrita en una pestaña nueva">
+                                    <img
+                                        class="project-screenshot"
+                                        src="assets/portfolio_sitios/portfolio-lo-de-negrita.webp"
+                                        alt="Captura de pantalla del sitio Alquiler Temporario Lo de Negrita"
+                                        width="1200"
+                                        height="613"
+                                        loading="lazy"
+                                        decoding="async">
+                                </a>
 
-                            <div class="project-card-content">
-                                <p class="project-level">Referencia Escalón 0 · Despegue Lean</p>
-                                <h3 class="project-title">Alquiler Temporario Lo de Negrita</h3>
-                                <p class="project-domain">sites.google.com/view/alquilertemporariolodenegrita</p>
-                                <p class="project-summary">
-                                    Sitio One-Page ágil en una sola vista vertical con fotos reales, información clave del alojamiento y contacto inmediato, listo para empezar con inversión única y $0 mensual de servidor (opción sin dominio propio personalizado).
-                                </p>
+                                <div class="project-card-content">
+                                    <h3 class="project-title">Alquiler Temporario Lo de Negrita</h3>
+                                    <p class="project-level">Referencia Escalón 0 · Despegue Lean</p>
+                                    <p class="project-domain">sites.google.com/view/alquilertemporariolodenegrita</p>
+                                    <p class="project-summary">
+                                        Sitio One-Page ágil en una sola vista vertical con fotos reales, información clave del alojamiento y contacto inmediato, listo para empezar con inversión única y sin costo mensual de servidor (opción sin dominio propio personalizado).
+                                    </p>
+                                </div>
                             </div>
 
                             <div class="project-actions">
                                 <a href="https://sites.google.com/view/alquilertemporariolodenegrita/home" class="project-link-primary" target="_blank" rel="noopener noreferrer">
-                                    Ver sitio ↗
+                                    <span>Visitar sitio</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                                 </a>
                                 <a href="?pack=escalon-0#contacto" class="project-link-secondary" data-select-pack="escalon-0">
                                     Quiero mi Despegue Lean
@@ -549,37 +551,100 @@
         </section>
 
         <!-- ═══════════════════════════════════════════════════ -->
-        <!-- 05. CONTACTO Y AUDITORÍA (FONDO OSCURO)             -->
+        <!-- 04. MÉTODO Y FILOSOFÍA (CAMBIO DE PAPEL TONAL)      -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <section class="section section-method section-light" id="metodo">
+            <div class="container">
+                <div class="method-split">
+                    <div class="method-visual reveal">
+                        <figure class="image-frame">
+                            <img src="assets/Shot_-_back_202606041534.jpeg" alt="Filosofía MarCar: Impulso creativo en el fondo, rigor ejecutivo en la forma" loading="lazy" decoding="async" width="1376" height="768">
+                            <figcaption class="image-caption">
+                                <span>Filosofía MarCar</span>
+                                <strong>Impulso creativo en el fondo · Rigor ejecutivo en la forma</strong>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="method-copy reveal">
+                        <h2 class="section-title">Abrir una web es abrir tu Sucursal Digital.</h2>
+                        <p class="method-text">
+                            Una web no es un folleto colgado en internet: <strong>es una sucursal activa de tu negocio</strong>. Si algo no te va a funcionar, preferimos decírtelo antes de empezar. <strong>Tu éxito es mi mejor reseña.</strong>
+                        </p>
+                        <p class="method-text">
+                            Cada proyecto integra <strong>más de 30 años de trayectoria en arte, diseño, código e IA</strong> y experiencia en proyectos de alta exigencia para marcas como <strong>Toyota, Personal, Chandon, River Plate y La Rural</strong>, aplicada con precios claros y trato directo para PyMEs de toda la Argentina.
+                        </p>
+
+                        <ol class="roadmap-mini">
+                            <li class="roadmap-step">
+                                <div>
+                                    <h3>Diagnóstico y Relevamiento Crítico</h3>
+                                    <p>Auditamos qué tenés hoy (dominio, fotos, redes) y separamos lo esencial de los gastos innecesarios.</p>
+                                </div>
+                            </li>
+                            <li class="roadmap-step">
+                                <div>
+                                    <h3>Construcción e Integración (1 a 2 semanas)</h3>
+                                    <p>Diseñamos la identidad, programamos el sitio, optimizamos Google Maps y activamos WhatsApp Business o automatizaciones IA.</p>
+                                </div>
+                            </li>
+                            <li class="roadmap-step">
+                                <div>
+                                    <h3>Entrega de Llaves y Evolución</h3>
+                                    <p>Recibís el 100% de tus credenciales, guía de uso o capacitación y libertad total para autogestionar o delegar mantenimiento.</p>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <div class="method-cta-row">
+                            <a href="quien-soy.html" class="btn btn-dark-outline">
+                                <span>Conocer al Fundador y su Trayectoria</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- 05. CONTACTO Y AUDITORÍA (CARBÓN SÓLIDO)            -->
         <!-- ═══════════════════════════════════════════════════ -->
         <section class="section section-contact section-dark" id="contacto">
             <div class="container">
                 <div class="contact-grid">
                     <div class="contact-info reveal">
-                        <h2 class="section-title">¿Listo para abrir o escalar tu <span class="serif-italic accent-text">Sucursal Digital</span>?</h2>
+                        <h2 class="section-title">¿Listo para abrir o escalar tu Sucursal Digital?</h2>
                         <p class="contact-lead">
                             Contame en qué etapa está tu negocio. Hacemos un relevamiento inicial sin cargo para definir con honestidad qué te conviene hacer primero.
                         </p>
 
                         <div class="contact-cards">
                             <a href="https://wa.me/542954591782?text=Hola%20Mart%C3%ADn!%20Vi%20la%20web%20de%20MarCar%20y%20quiero%20consultar%20por%20mi%20proyecto." class="c-card c-card-wa" target="_blank" rel="noopener noreferrer">
-                                <span class="c-icon" aria-hidden="true">💬</span>
-                                <div>
+                                <span class="c-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </span>
+                                <div class="c-card-body">
                                     <strong>WhatsApp Directo</strong>
                                     <span>(+54) 2954 59 1782</span>
                                 </div>
                             </a>
 
                             <a href="mailto:m1m9c7n2@gmail.com" class="c-card">
-                                <span class="c-icon" aria-hidden="true">✉️</span>
-                                <div>
+                                <span class="c-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                </span>
+                                <div class="c-card-body">
                                     <strong>Correo Electrónico</strong>
                                     <span>m1m9c7n2@gmail.com</span>
                                 </div>
                             </a>
 
                             <div class="c-card">
-                                <span class="c-icon" aria-hidden="true">📍</span>
-                                <div>
+                                <span class="c-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <div class="c-card-body">
                                     <strong>Base en Santa Rosa, La Pampa</strong>
                                     <span>Atención 100% remota para toda la Argentina</span>
                                 </div>
@@ -596,35 +661,37 @@
 
                     <div class="contact-form-box reveal">
                         <form class="contact-form" id="contactForm">
-                            <h3>Solicitar Auditoría</h3>
-                            <p>Completá estos datos y te respondo directo por WhatsApp con un diagnóstico inicial.</p>
+                            <div class="contact-form-head">
+                                <h3>Solicitar Auditoría</h3>
+                                <p class="contact-form-intro">Completá estos datos y te respondo directo por WhatsApp con un diagnóstico inicial.</p>
+                            </div>
 
                             <p class="form-preselect-notice" id="formPreselectNotice" role="status" aria-live="polite" hidden></p>
 
                             <div class="form-field">
                                 <label for="name">Tu nombre</label>
-                                <input type="text" id="name" name="name" placeholder="Ej: Laura Gómez" required>
+                                <input type="text" id="name" name="name" autocomplete="name" placeholder="Ej: Laura Gómez" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="business">Nombre de tu negocio o profesión y ciudad</label>
-                                <input type="text" id="business" name="business" placeholder="Ej: Centro Estético Aura, Córdoba" required>
+                                <input type="text" id="business" name="business" autocomplete="organization" placeholder="Ej: Centro Estético Aura, Córdoba" required>
                             </div>
 
                             <div class="form-row-2">
                                 <div class="form-field">
                                     <label for="service">Solución o pack de interés</label>
                                     <select id="service" name="service" required>
-                                        <option value="escalon0">Escalón 0 · Despegue Lean ($240.000 ARS)</option>
-                                        <option value="pack1">Pack 1 · Inicial Express ($480.000 ARS)</option>
-                                        <option value="pack2">Pack 2 · Profesional + SEO ($660.000 ARS)</option>
-                                        <option value="pack3">Pack 3 · Institucional Autogestionable ($1.040.000 ARS)</option>
-                                        <option value="pack4">Pack 4 · Tienda Online WooCommerce ($1.280.000 ARS)</option>
+                                        <option value="escalon0">Escalón 0: Despegue Lean ($240.000 ARS)</option>
+                                        <option value="pack1">Pack 1: Inicial Express ($480.000 ARS)</option>
+                                        <option value="pack2">Pack 2: Profesional + SEO ($660.000 ARS)</option>
+                                        <option value="pack3">Pack 3: Institucional Autogestionable ($1.040.000 ARS)</option>
+                                        <option value="pack4">Pack 4: Tienda Online WooCommerce ($1.280.000 ARS)</option>
                                         <option value="ecommerce_agil">Venta Online Ágil (Catálogo Web WhatsApp / Tiendanube / Empretienda)</option>
-                                        <option value="identidad">Motor Adicional · Identidad Visual MVP</option>
-                                        <option value="agenda">Motor Adicional · Agenda y Reservas Online</option>
-                                        <option value="ia">Motor Adicional · Piloto Automático IA y Chatbots (n8n)</option>
-                                        <option value="multimedia">Motor Adicional · Fotografía, Video o Audio (Midnight Studio)</option>
+                                        <option value="identidad">Motor Adicional: Identidad Visual MVP</option>
+                                        <option value="agenda">Motor Adicional: Agenda y Reservas Online</option>
+                                        <option value="ia">Motor Adicional: Piloto Automático IA y Chatbots (n8n)</option>
+                                        <option value="multimedia">Motor Adicional: Fotografía, Video o Audio (Midnight Studio)</option>
                                         <option value="modular">Presupuesto Modular a Medida / Dominios y Hosting</option>
                                         <option value="asesoria" selected>Diagnóstico inicial (Quiero definir qué me conviene)</option>
                                     </select>
@@ -633,7 +700,7 @@
                                 <div class="form-field">
                                     <label for="modality">Operación post-entrega</label>
                                     <select id="modality" name="modality">
-                                        <option value="llave_en_mano" selected>Proyecto Cerrado Llave en Mano ($0/mes obligatorio)</option>
+                                        <option value="llave_en_mano" selected>Proyecto Cerrado Llave en Mano (sin abono mensual obligatorio)</option>
                                         <option value="abono_basico">Abono Mensual Básico ($38.000 ARS/mes)</option>
                                         <option value="abono_pro">Abono Mensual Profesional ($72.000 ARS/mes)</option>
                                         <option value="capacitacion_hora">Capacitación Única o Soporte por Hora</option>
@@ -643,12 +710,12 @@
 
                             <div class="form-field">
                                 <label for="message">¿Cuál es tu principal objetivo o dolor hoy?</label>
-                                <textarea id="message" name="message" rows="3" placeholder="Contame brevemente qué vendés y qué te gustaría lograr..."></textarea>
+                                <textarea id="message" name="message" rows="3" placeholder="Contame brevemente qué vendés y qué te gustaría lograr…"></textarea>
                             </div>
 
                             <button type="submit" class="btn btn-primary btn-block">
                                 <span>Enviar Consulta a WhatsApp</span>
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </button>
                         </form>
                     </div>
@@ -664,21 +731,23 @@
         <div class="container footer-inner">
             <div class="footer-brand">
                 <a href="#hero" class="brand-pill brand-pill-footer" aria-label="MarCar, volver al inicio">
-                    <img src="assets/Isologo_MarCar_apaisado_01.png" alt="MarCar, Acción de marca" class="brand-logo-apaisado brand-logo-footer">
+                    <img src="assets/Isologo_MarCar_apaisado_01.png" alt="MarCar, Acción de marca" class="brand-logo-apaisado brand-logo-footer" width="1800" height="796">
                 </a>
                 <p><strong>Acción de Marca</strong> · Estudio Creativo, Desarrollo Web e Inteligencia Artificial.</p>
             </div>
+
             <ul class="footer-nav" aria-label="Navegación del pie de página">
                 <li><a href="#hero" aria-current="page">Inicio</a></li>
                 <li><a href="#dolores">Por qué MarCar</a></li>
                 <li><a href="servicios.html">Packs y Precios</a></li>
-                <li><a href="#metodo">Método</a></li>
                 <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#metodo">Método</a></li>
                 <li><a href="quien-soy.html">Fundador</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
+
             <div class="footer-meta">
-                <p>© 2026 MarCar · Martín M. Carvajal Naval · Santa Rosa, La Pampa, Argentina.</p>
+                <p>© 2026 MarCar, Martín M. Carvajal Naval · Santa Rosa, La Pampa, Argentina.</p>
             </div>
         </div>
     </footer>
